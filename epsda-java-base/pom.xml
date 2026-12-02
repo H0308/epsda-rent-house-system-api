@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.13</version>
+    </parent>
+
+    <groupId>org.epsda</groupId>
+    <artifactId>epsda-java-base</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <modules>
+        <module>epsda-gateway</module>
+        <module>epsda-common</module>
+        <module>epsda-auth</module>
+        <module>epsda-system</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Spring Cloud版本 -->
+        <spring-cloud.version>2025.0.0</spring-cloud.version>
+        <!-- Spring Cloud Alibaba版本 -->
+        <spring-cloud-alibaba.version>2025.0.0.0</spring-cloud-alibaba.version>
+        <!-- MyBatis Plus版本 -->
+        <mybatis-plus.version>3.5.14</mybatis-plus.version>
+        <!-- Nacos版本，对应Nacos 3.x -->
+        <nacos.version>2025.0.0.0</nacos.version>
+        <!-- Spring Cloud BootStrap版本 -->
+        <spring-bootstrap.version>4.3.2</spring-bootstrap.version>
+        <!-- MapStruct版本 -->
+        <mapstruct.version>1.6.3</mapstruct.version>
+        <!-- Lombok兼容MapStruct依赖版本 -->
+        <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
+        <!-- Lombok版本 -->
+        <lombok.version>1.18.46</lombok.version>
+        <!-- Knife4j版本，后续使用Knife4j Next，版本同Knife4j -->
+        <knife4j.version>5.2.2</knife4j.version>
+        <!-- Sa-Token版本 -->
+        <sa-token.version>1.42.0</sa-token.version>
+        <!-- Spring Cloud LoadBalancer版本 -->
+        <spring-cloud-loadbalancer.version>4.2.3</spring-cloud-loadbalancer.version>
+        <!-- 阿里云 OSS SDK 版本 -->
+        <aliyun-sdk-oss.version>3.18.5</aliyun-sdk-oss.version>
+        <!-- Java 17 兼容阿里云 OSS SDK 所需的 JAXB 依赖版本 -->
+        <jaxb-api.version>2.3.1</jaxb-api.version>
+        <javax-activation.version>1.1.1</javax-activation.version>
+        <jaxb-runtime.version>2.3.3</jaxb-runtime.version>
+        <!-- Redisson 版本（兼容 Spring Boot 3.5 / Spring Data Redis 3.5） -->
+        <redisson.version>3.52.0</redisson.version>
+        <!-- 天爱行为验证码版本 -->
+        <tianai-captcha.version>1.5.6</tianai-captcha.version>
+    </properties>
+
+    <!-- 全局依赖 -->
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-bootstrap</artifactId>
+            <version>${spring-bootstrap.version}</version>
+        </dependency>
+        <!-- 读取环境变量文件 -->
+        <dependency>
+            <groupId>me.paulschwarz</groupId>
+            <artifactId>springboot3-dotenv</artifactId>
+            <version>5.1.0</version>
+        </dependency>
+    </dependencies>
+
+    <!-- 子工程依赖管理 -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- 公共领域模块依赖 -->
+            <dependency>
+                <groupId>org.epsda</groupId>
+                <artifactId>epsda-common-domain</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- 公共核心模块依赖 -->
+            <dependency>
+                <groupId>org.epsda</groupId>
+                <artifactId>epsda-common-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- 公共业务异常模块依赖 -->
+            <dependency>
+                <groupId>org.epsda</groupId>
+                <artifactId>epsda-common-biz-exception</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- 公共接口文档模块依赖 -->
+            <dependency>
+                <groupId>org.epsda</groupId>
+                <artifactId>epsda-common-swagger</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- 公共 RabbitMQ 模块依赖 -->
+            <dependency>
+                <groupId>org.epsda</groupId>
+                <artifactId>epsda-common-rabbitmq</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- 公共阿里云 OSS 模块依赖 -->
+            <dependency>
+                <groupId>org.epsda</groupId>
+                <artifactId>epsda-common-aliyunoss</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- 公共 Redis 模块依赖 -->
+            <dependency>
+                <groupId>org.epsda</groupId>
+                <artifactId>epsda-common-redis</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- 公共两级缓存模块依赖 -->
+            <dependency>
+                <groupId>org.epsda</groupId>
+                <artifactId>epsda-common-cache</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- 公共 MyBatis Plus 模块依赖 -->
+            <dependency>
+                <groupId>org.epsda</groupId>
+                <artifactId>epsda-common-mybatis-plus</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- 公共邮件模块依赖 -->
+            <dependency>
+                <groupId>org.epsda</groupId>
+                <artifactId>epsda-common-mail</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- 公共安全鉴权模块依赖 -->
+            <dependency>
+                <groupId>org.epsda</groupId>
+                <artifactId>epsda-common-security</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- 公共操作日志采集模块依赖 -->
+            <dependency>
+                <groupId>org.epsda</groupId>
+                <artifactId>epsda-common-operlog</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- 公共防重复提交与幂等模块依赖 -->
+            <dependency>
+                <groupId>org.epsda</groupId>
+                <artifactId>epsda-common-idempotent</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- 用户鉴权服务 API 模块依赖 -->
+            <dependency>
+                <groupId>org.epsda</groupId>
+                <artifactId>epsda-auth-api</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- 系统基础服务 API 模块依赖 -->
+            <dependency>
+                <groupId>org.epsda</groupId>
+                <artifactId>epsda-system-api</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- Redisson 分布式锁依赖 -->
+            <dependency>
+                <groupId>org.redisson</groupId>
+                <artifactId>redisson-spring-boot-starter</artifactId>
+                <version>${redisson.version}</version>
+            </dependency>
+            <!-- 天爱行为验证码核心库 -->
+            <dependency>
+                <groupId>cloud.tianai.captcha</groupId>
+                <artifactId>tianai-captcha</artifactId>
+                <version>${tianai-captcha.version}</version>
+            </dependency>
+            <!-- 阿里云 OSS SDK 及 Java 17 JAXB 兼容依赖 -->
+            <dependency>
+                <groupId>com.aliyun.oss</groupId>
+                <artifactId>aliyun-sdk-oss</artifactId>
+                <version>${aliyun-sdk-oss.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>javax.xml.bind</groupId>
+                <artifactId>jaxb-api</artifactId>
+                <version>${jaxb-api.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>javax.activation</groupId>
+                <artifactId>activation</artifactId>
+                <version>${javax-activation.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.jaxb</groupId>
+                <artifactId>jaxb-runtime</artifactId>
+                <version>${jaxb-runtime.version}</version>
+            </dependency>
+            <!-- Knife4j Next OpenAPI 3 依赖（Spring Boot 3 / Jakarta） -->
+            <dependency>
+                <groupId>com.baizhukui</groupId>
+                <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
+                <version>${knife4j.version}</version>
+            </dependency>
+            <!-- Nacos服务发现中心依赖 -->
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+                <version>${nacos.version}</version>
+            </dependency>
+            <!-- Nacos配置中心依赖 -->
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+                <version>${nacos.version}</version>
+            </dependency>
+            <!-- Spring Cloud LoadBalancer依赖 -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-starter-loadbalancer</artifactId>
+                <version>${spring-cloud-loadbalancer.version}</version>
+            </dependency>
+            <!-- MapStruct依赖 -->
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct</artifactId>
+                <version>${mapstruct.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct-processor</artifactId>
+                <version>${mapstruct.version}</version>
+            </dependency>
+            <!-- Lombok依赖 -->
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+            </dependency>
+            <!-- MyBatis Plus依赖 -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+            <!-- Sa-Token 核心依赖 -->
+            <dependency>
+                <groupId>cn.dev33</groupId>
+                <artifactId>sa-token-core</artifactId>
+                <version>${sa-token.version}</version>
+            </dependency>
+            <!-- Sa-Token Spring Boot 3 Servlet Starter -->
+            <dependency>
+                <groupId>cn.dev33</groupId>
+                <artifactId>sa-token-spring-boot3-starter</artifactId>
+                <version>${sa-token.version}</version>
+            </dependency>
+            <!-- Sa-Token Spring Boot 3 Reactor Starter（用于 WebFlux 网关） -->
+            <dependency>
+                <groupId>cn.dev33</groupId>
+                <artifactId>sa-token-reactor-spring-boot3-starter</artifactId>
+                <version>${sa-token.version}</version>
+            </dependency>
+            <!-- Sa-Token JWT 整合插件 -->
+            <dependency>
+                <groupId>cn.dev33</groupId>
+                <artifactId>sa-token-jwt</artifactId>
+                <version>${sa-token.version}</version>
+            </dependency>
+            <!-- Sa-Token RedisTemplate 持久层整合 -->
+            <dependency>
+                <groupId>cn.dev33</groupId>
+                <artifactId>sa-token-redis-template</artifactId>
+                <version>${sa-token.version}</version>
+            </dependency>
+            <!-- Spring Cloud Alibaba依赖 -->
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+                <version>${spring-cloud-alibaba.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- Spring Cloud依赖 -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok-mapstruct-binding</artifactId>
+                            <version>${lombok-mapstruct-binding.version}</version>
+                        </path>
+                        <path>
+                            <groupId>org.mapstruct</groupId>
+                            <artifactId>mapstruct-processor</artifactId>
+                            <version>${mapstruct.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

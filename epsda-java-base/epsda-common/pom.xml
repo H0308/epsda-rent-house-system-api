@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.epsda</groupId>
+        <artifactId>epsda-java-base</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>epsda-common</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>epsda-common-core</module>
+        <module>epsda-common-domain</module>
+        <module>epsda-common-swagger</module>
+        <module>epsda-common-mybatis-plus</module>
+        <module>epsda-common-biz-exception</module>
+        <module>epsda-common-redis</module>
+        <module>epsda-common-cache</module>
+        <module>epsda-common-rabbitmq</module>
+        <module>epsda-common-mail</module>
+        <module>epsda-common-aliyunoss</module>
+        <module>epsda-common-security</module>
+        <module>epsda-common-operlog</module>
+        <module>epsda-common-idempotent</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+</project>

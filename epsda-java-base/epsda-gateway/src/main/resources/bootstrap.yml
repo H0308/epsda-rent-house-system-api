@@ -1,0 +1,89 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: epsda-gateway
+  cloud:
+    nacos:
+      # 统一管理Nacos服务地址、用户名和密码
+      # 如果后续服务发现与配置中心有字段不同，则单独配置
+      server-addr: ${NACOS_HOST:127.0.0.1}:8848
+      username: ${NACOS_USERNAME:nacos}
+      password: ${NACOS_PASSWORD:nacos}
+      discovery:
+        namespace: ${NACOS_NAMESPACE:public}
+      config:
+        enabled: false # 暂时禁用配置中心，后续将环境变量部分内容转移到Nacos
+    loadbalancer:
+      nacos:
+        enabled: true
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: epsda-auth-service
+              uri: lb://epsda-auth-service
+              predicates:
+                - Path=/api/auth/**,/api/admin/auth/**,/api/app/auth/**
+            - id: epsda-system-service
+              uri: lb://epsda-system-service
+              predicates:
+                - Path=/api/admin/system/**,/api/public/system/**
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 2
+          max-wait: 1000ms
+# Sa-Token 网关层多账号 JWT Simple 配置（与业务服务保持一致）
+sa-token:
+  token-name: Authorization
+  token-prefix: Bearer
+  timeout: 2592000
+  active-timeout: -1
+  is-concurrent: true
+  is-share: false
+  is-log: false
+  jwt-secret-key: ${JWT_SECRET}
+# 网关跨域、认证白名单与 HMAC 签名配置
+gateway:
+  cors:
+    enabled: true
+    # 开发环境允许任意来源，生产环境请替换为具体前端域名列表
+    allowed-origin-patterns:
+      - "*"
+    allowed-methods:
+      - GET
+      - POST
+      - PUT
+      - DELETE
+      - PATCH
+      - OPTIONS
+    allowed-headers:
+      - "*"
+    exposed-headers:
+      - Authorization
+    allow-credentials: true
+    max-age: 3600
+  auth:
+    white-list:
+      - /api/auth/**
+      - /api/public/**
+      - /doc.html
+      - /v3/api-docs/**
+      - /webjars/**
+      - /swagger-resources/**
+      - /favicon.ico
+  hmac:
+    # 是否开启网关 HMAC 动态签名，默认开启
+    enabled: ${GATEWAY_HMAC_ENABLED:true}
+    secret: ${GATEWAY_HMAC_SECRET}
+    # 签名有效期（毫秒），默认 5 分钟，防止重放
+    expire-millis: 300000

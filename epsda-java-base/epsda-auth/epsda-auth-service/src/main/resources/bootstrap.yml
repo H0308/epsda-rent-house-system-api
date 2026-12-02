@@ -1,0 +1,174 @@
+server:
+  port: ${AUTH_SERVICE_PORT:8082}
+
+spring:
+  application:
+    name: epsda-auth-service
+  cloud:
+    nacos:
+      server-addr: ${NACOS_HOST:127.0.0.1}:8848
+      username: ${NACOS_USERNAME:nacos}
+      password: ${NACOS_PASSWORD:nacos}
+      discovery:
+        namespace: ${NACOS_NAMESPACE:public}
+      config:
+        enabled: false
+    loadbalancer:
+      nacos:
+        enabled: true
+    # 读取系统参数的 OpenFeign 客户端超时（系统服务慢或不可用时尽快回退到默认值）
+    openfeign:
+      client:
+        config:
+          paramInternalFeignClient:
+            connect-timeout: 1000
+            read-timeout: 2000
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DATABASE_HOST:127.0.0.1}:${DATABASE_PORT:3306}/${AUTH_DATABASE_NAME:}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true
+    username: ${DATABASE_USERNAME:root}
+    password: ${DATABASE_PASSWORD:}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    table: flyway_schema_history_auth
+    baseline-on-migrate: true
+    encoding: UTF-8
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 2
+          max-wait: 1000ms
+  rabbitmq:
+    host: ${RABBITMQ_HOST:127.0.0.1}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    virtual-host: ${RABBITMQ_VIRTUAL_HOST:/}
+  mail:
+    host: smtp.qq.com
+    port: 465
+    username: ${SPRING_MAIL_USERNAME:}
+    password: ${SPRING_MAIL_PASSWORD:}
+    default-encoding: UTF-8
+    properties:
+      "[mail.smtp.auth]": true
+      "[mail.smtp.ssl.enable]": true
+      "[mail.smtp.ssl.checkserveridentity]": true
+      "[mail.smtp.connectiontimeout]": 5000
+      "[mail.smtp.timeout]": 5000
+      "[mail.smtp.writetimeout]": 5000
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+# MyBatis Plus 全局配置（主键策略、虚拟删除与驼峰映射统一在此管理，不在实体注解硬编码）
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      table-prefix: tb_
+      id-type: assign_id
+      logic-delete-field: deleted
+      logic-delete-value: id # 只在调用 delete* 系列方法时有效，update系列方法需要使用SQL片段
+      logic-not-delete-value: 0
+
+# Sa-Token 多账号 JWT Simple 模式配置（与网关保持完全一致）
+sa-token:
+  token-name: Authorization
+  token-prefix: Bearer
+  timeout: 2592000
+  active-timeout: -1
+  is-concurrent: true
+  is-share: false
+  is-log: false
+  jwt-secret-key: ${JWT_SECRET}
+
+# 下游网关 HMAC 签名校验配置（与网关共用密钥）
+gateway:
+  hmac:
+    enabled: ${GATEWAY_HMAC_ENABLED:true}
+    secret: ${GATEWAY_HMAC_SECRET:}
+    expire-millis: 300000
+
+# Knife4j / OpenAPI 3 接口文档配置
+springdoc:
+  packages-to-scan: org.epsda.auth.service.controller
+  paths-to-match: /api/**
+  swagger-ui:
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+knife4j:
+  enable: true
+  production: false
+  setting:
+    language: zh_cn
+
+epsda:
+  swagger:
+    enabled: true
+    title: 用户鉴权服务 API
+    description: 基于 Sa-Token + JWT Simple 模式与多账号 RBAC 的用户鉴权服务接口文档
+    version: 1.0.0
+    security:
+      enabled: true
+      scheme-name: Authorization
+      header-name: Authorization
+      description: 认证令牌（格式：Bearer <JWT>）
+  mail:
+    enabled: true
+    queue: epsda.mail.send
+  operlog:
+    enabled: true
+    queue: epsda.operlog.record
+  aliyun-oss:
+    enabled: true
+    endpoint: ${ALIYUN_OSS_ENDPOINT}
+    access-key-id: ${ALIYUN_OSS_ACCESS_KEY_ID}
+    access-key-secret: ${ALIYUN_OSS_ACCESS_KEY_SECRET}
+    bucket-name: ${ALIYUN_OSS_ACCESS_BUCKET_NAME}
+  auth:
+    verify-code-expire-seconds: 300
+    verify-code-cooldown-seconds: 60
+    verify-code-daily-limit: 20
+    verify-code-max-attempts: 5
+    password-max-fail-count: 5
+    password-lock-seconds: 900
+    permission-cache-ttl-seconds: 7200
+    default-avatar-url: https://epsda-java-base-bucket.oss-cn-hangzhou.aliyuncs.com/default_avatar.png
+    avatar-max-size-bytes: 5242880
+    random-password-length: 12
+    password-reset-cooldown-seconds: 60
+    captcha:
+      enabled: ${AUTH_CAPTCHA_ENABLED:true}
+      admin-login-mode: ALWAYS
+      user-login-mode: RISK_BASED
+      send-email-code-mode: ALWAYS
+      email-code-login-required: false
+      challenge-expire-seconds: 120
+      ticket-expire-seconds: 120
+      challenge-rate-window-seconds: 60
+      challenge-rate-limit: 30
+      user-risk-fail-threshold: 2
+      ip-risk-fail-threshold: 5
+      ip-risk-window-seconds: 900
+      slider-tolerant: 0.025
+      custom-background-pattern: classpath*:captcha/slider/*.{jpg,jpeg,png}
+    init-admin:
+      email: ${INIT_ADMIN_EMAIL:}
+      username: ${INIT_ADMIN_USERNAME:}
+      password: ${INIT_ADMIN_PASSWORD:}
+      nickname: ${INIT_ADMIN_NICKNAME:超级管理员}

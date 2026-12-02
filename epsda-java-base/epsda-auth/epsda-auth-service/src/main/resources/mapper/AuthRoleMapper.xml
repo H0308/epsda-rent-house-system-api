@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.epsda.auth.service.mapper.AuthRoleMapper">
+
+    <resultMap id="AuthRoleResultMap" type="org.epsda.auth.service.entity.AuthRole">
+        <id column="id" property="id"/>
+        <result column="account_type" property="accountType"/>
+        <result column="role_code" property="roleCode"/>
+        <result column="role_name" property="roleName"/>
+        <result column="status" property="status"/>
+        <result column="sort" property="sort"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+        <result column="create_user_id" property="createUserId"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="update_user_id" property="updateUserId"/>
+        <result column="deleted" property="deleted"/>
+    </resultMap>
+
+    <select id="selectEnabledRolesByAccount" resultMap="AuthRoleResultMap">
+        SELECT r.id, r.account_type, r.role_code, r.role_name,
+                r.status, r.sort, r.remark, r.create_time,
+                r.create_user_id, r.update_time,
+                r.update_user_id, r.deleted
+        FROM tb_auth_account_role ar
+                INNER JOIN tb_auth_role r ON ar.role_id = r.id
+        WHERE ar.account_type = #{accountType}
+            AND ar.account_id = #{accountId}
+            AND ar.deleted = #{notDeleted}
+            AND r.account_type = #{accountType}
+            AND r.status = #{enabledStatus}
+            AND r.deleted = #{notDeleted}
+        ORDER BY r.sort ASC, r.id ASC
+    </select>
+
+</mapper>
